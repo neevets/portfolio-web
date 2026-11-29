@@ -5,6 +5,7 @@ interface ProfileHighlight {
 
 export interface Profile {
   slug: string;
+  navLabel: string;
   title: string;
   eyebrow: string;
   headline: string;
@@ -21,15 +22,15 @@ interface Discipline {
 }
 
 export const siteMeta = {
-  title: "Neevets: SMC Trader, Barber, Nutritionist, Music Producer & Developer",
+  title: "Neevets: SMC Trader, Barber, Nutritionist, Music Producer, Designer & Developer",
   description:
-    "Neevets is an SMC trader, barber, nutritionist, music producer and backend developer. Explore each discipline on its own page.",
+    "Neevets is an SMC trader, barber, nutritionist, music producer, designer and backend developer. Explore each discipline on its own page.",
 };
 
 export const story = {
   whoIAm: [
     "I am Neevets. I work across markets, craft, food, sound and code, and what connects them is the same habit: understand how something works, then do it properly.",
-    "Trader, barber, nutritionist, music producer and backend developer. Each one has its own page here.",
+    "Trader, barber, nutritionist, music producer, designer and backend developer. Each one has its own page here.",
   ],
   whoIWas: [
     "I am originally from Honduras and now live in Spain.",
@@ -46,6 +47,7 @@ export const story = {
 export const profiles: Profile[] = [
   {
     slug: "trading",
+    navLabel: "Trader",
     title: "Trading",
     eyebrow: "SMC Trader",
     headline: "Reading the market through Smart Money Concepts",
@@ -61,23 +63,8 @@ export const profiles: Profile[] = [
     ],
   },
   {
-    slug: "barber",
-    title: "Barber",
-    eyebrow: "Barber",
-    headline: "Clean cuts and sharp details",
-    description:
-      "Haircuts and grooming with attention to detail: precise fades, clean lines and a finish that fits your face and your style.",
-    seoDescription:
-      "Barber services by Neevets: precise fades, clean lines, beard work and grooming with attention to detail.",
-    highlights: [
-      { title: "Cuts and fades", text: "Classic and modern cuts with clean, even blends." },
-      { title: "Beard work", text: "Shaping, lining and maintenance that keeps the beard sharp." },
-      { title: "Detail", text: "Edges, outlines and finishing touches that make the difference." },
-      { title: "Consultation", text: "Choosing the cut that suits your face, hair and routine." },
-    ],
-  },
-  {
     slug: "nutrition",
+    navLabel: "Nutritionist",
     title: "Nutrition",
     eyebrow: "Nutritionist",
     headline: "Nutrition that fits real life",
@@ -94,6 +81,7 @@ export const profiles: Profile[] = [
   },
   {
     slug: "music",
+    navLabel: "Producer",
     title: "Music",
     eyebrow: "Music Producer",
     headline: "From the first idea to the final mix",
@@ -108,19 +96,60 @@ export const profiles: Profile[] = [
       { title: "Mixing", text: "Balancing every element so the track translates everywhere." },
     ],
   },
+  {
+    slug: "barber",
+    navLabel: "Barber",
+    title: "Barber",
+    eyebrow: "Barber",
+    headline: "Clean cuts and sharp details",
+    description:
+      "Haircuts and grooming with attention to detail: precise fades, clean lines and a finish that fits your face and your style.",
+    seoDescription:
+      "Barber services by Neevets: precise fades, clean lines, beard work and grooming with attention to detail.",
+    highlights: [
+      { title: "Cuts and fades", text: "Classic and modern cuts with clean, even blends." },
+      { title: "Beard work", text: "Shaping, lining and maintenance that keeps the beard sharp." },
+      { title: "Detail", text: "Edges, outlines and finishing touches that make the difference." },
+      { title: "Consultation", text: "Choosing the cut that suits your face, hair and routine." },
+    ],
+  },
+  {
+    slug: "design",
+    navLabel: "Designer",
+    title: "Design",
+    eyebrow: "Designer",
+    headline: "Visual identities built like collages",
+    description:
+      "Graphic design covering identity, layout and visual direction. Every project starts as a pile of fragments, such as textures, type, colour and shapes, that gets arranged until it makes sense.",
+    seoDescription:
+      "Graphic design by Neevets: collage-inspired identities, layout and visual direction.",
+    highlights: [
+      { title: "Identity", text: "Logos, colour and type that give a brand a recognisable voice." },
+      { title: "Layout and type", text: "Pages and posters where hierarchy and rhythm guide the eye." },
+      { title: "Illustration", text: "Hand-made shapes and textures that add character." },
+      { title: "Visual direction", text: "A consistent look across every piece a project needs." },
+    ],
+  },
+];
+
+const developerLink = { label: "Developer", to: "/portfolio" };
+
+export const navLinks = [
+  developerLink,
+  ...profiles.map((profile) => ({ label: profile.navLabel, to: `/${profile.slug}` })),
 ];
 
 export const disciplines: Discipline[] = [
-  ...profiles.map((profile) => ({
-    to: `/${profile.slug}`,
-    eyebrow: profile.eyebrow,
-    title: profile.title,
-    description: profile.headline,
-  })),
   {
     to: "/portfolio",
     eyebrow: "Developer",
     title: "Portfolio",
     description: "Backend development with Go and Python: skills, services and projects",
   },
+  ...profiles.map((profile) => ({
+    to: `/${profile.slug}`,
+    eyebrow: profile.eyebrow,
+    title: profile.title,
+    description: profile.headline,
+  })),
 ];
