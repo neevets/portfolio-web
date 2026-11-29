@@ -26,7 +26,7 @@ export const SEOHead = ({
     "@type": "Person",
     name: "Neevets",
     url: SITE_URL,
-    jobTitle: ["SMC Trader", "Barber", "Nutritionist", "Music Producer", "Backend Developer"],
+    jobTitle: ["SMC Trader", "Barber", "Nutritionist", "Music Producer", "Designer", "Backend Developer"],
     description,
     sameAs: [
       "https://github.com/neevets",
@@ -38,6 +38,7 @@ export const SEOHead = ({
       "Barbering",
       "Nutrition",
       "Music production",
+      "Graphic design",
       "Backend development",
       "Systems programming",
       "Go",

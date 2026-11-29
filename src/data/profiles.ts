@@ -22,15 +22,15 @@ interface Discipline {
 }
 
 export const siteMeta = {
-  title: "Neevets: SMC Trader, Barber, Nutritionist, Music Producer & Developer",
+  title: "Neevets: SMC Trader, Barber, Nutritionist, Music Producer, Designer & Developer",
   description:
-    "Neevets is an SMC trader, barber, nutritionist, music producer and backend developer. Explore each discipline on its own page.",
+    "Neevets is an SMC trader, barber, nutritionist, music producer, designer and backend developer. Explore each discipline on its own page.",
 };
 
 export const story = {
   whoIAm: [
     "I am Neevets. I work across markets, craft, food, sound and code, and what connects them is the same habit: understand how something works, then do it properly.",
-    "Trader, barber, nutritionist, music producer and backend developer. Each one has its own page here.",
+    "Trader, barber, nutritionist, music producer, designer and backend developer. Each one has its own page here.",
   ],
   whoIWas: [
     "I am originally from Honduras and now live in Spain.",
@@ -111,6 +111,23 @@ export const profiles: Profile[] = [
       { title: "Beard work", text: "Shaping, lining and maintenance that keeps the beard sharp." },
       { title: "Detail", text: "Edges, outlines and finishing touches that make the difference." },
       { title: "Consultation", text: "Choosing the cut that suits your face, hair and routine." },
+    ],
+  },
+  {
+    slug: "design",
+    navLabel: "Designer",
+    title: "Design",
+    eyebrow: "Designer",
+    headline: "Visual identities built like collages",
+    description:
+      "Graphic design covering identity, layout and visual direction. Every project starts as a pile of fragments, such as textures, type, colour and shapes, that gets arranged until it makes sense.",
+    seoDescription:
+      "Graphic design by Neevets: collage-inspired identities, layout and visual direction.",
+    highlights: [
+      { title: "Identity", text: "Logos, colour and type that give a brand a recognisable voice." },
+      { title: "Layout and type", text: "Pages and posters where hierarchy and rhythm guide the eye." },
+      { title: "Illustration", text: "Hand-made shapes and textures that add character." },
+      { title: "Visual direction", text: "A consistent look across every piece a project needs." },
     ],
   },
 ];
