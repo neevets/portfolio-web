@@ -5,6 +5,7 @@ interface ProfileHighlight {
 
 export interface Profile {
   slug: string;
+  navLabel: string;
   title: string;
   eyebrow: string;
   headline: string;
@@ -46,6 +47,7 @@ export const story = {
 export const profiles: Profile[] = [
   {
     slug: "trading",
+    navLabel: "Trader",
     title: "Trading",
     eyebrow: "SMC Trader",
     headline: "Reading the market through Smart Money Concepts",
@@ -61,23 +63,8 @@ export const profiles: Profile[] = [
     ],
   },
   {
-    slug: "barber",
-    title: "Barber",
-    eyebrow: "Barber",
-    headline: "Clean cuts and sharp details",
-    description:
-      "Haircuts and grooming with attention to detail: precise fades, clean lines and a finish that fits your face and your style.",
-    seoDescription:
-      "Barber services by Neevets: precise fades, clean lines, beard work and grooming with attention to detail.",
-    highlights: [
-      { title: "Cuts and fades", text: "Classic and modern cuts with clean, even blends." },
-      { title: "Beard work", text: "Shaping, lining and maintenance that keeps the beard sharp." },
-      { title: "Detail", text: "Edges, outlines and finishing touches that make the difference." },
-      { title: "Consultation", text: "Choosing the cut that suits your face, hair and routine." },
-    ],
-  },
-  {
     slug: "nutrition",
+    navLabel: "Nutritionist",
     title: "Nutrition",
     eyebrow: "Nutritionist",
     headline: "Nutrition that fits real life",
@@ -94,6 +81,7 @@ export const profiles: Profile[] = [
   },
   {
     slug: "music",
+    navLabel: "Producer",
     title: "Music",
     eyebrow: "Music Producer",
     headline: "From the first idea to the final mix",
@@ -108,19 +96,43 @@ export const profiles: Profile[] = [
       { title: "Mixing", text: "Balancing every element so the track translates everywhere." },
     ],
   },
+  {
+    slug: "barber",
+    navLabel: "Barber",
+    title: "Barber",
+    eyebrow: "Barber",
+    headline: "Clean cuts and sharp details",
+    description:
+      "Haircuts and grooming with attention to detail: precise fades, clean lines and a finish that fits your face and your style.",
+    seoDescription:
+      "Barber services by Neevets: precise fades, clean lines, beard work and grooming with attention to detail.",
+    highlights: [
+      { title: "Cuts and fades", text: "Classic and modern cuts with clean, even blends." },
+      { title: "Beard work", text: "Shaping, lining and maintenance that keeps the beard sharp." },
+      { title: "Detail", text: "Edges, outlines and finishing touches that make the difference." },
+      { title: "Consultation", text: "Choosing the cut that suits your face, hair and routine." },
+    ],
+  },
+];
+
+const developerLink = { label: "Developer", to: "/portfolio" };
+
+export const navLinks = [
+  developerLink,
+  ...profiles.map((profile) => ({ label: profile.navLabel, to: `/${profile.slug}` })),
 ];
 
 export const disciplines: Discipline[] = [
-  ...profiles.map((profile) => ({
-    to: `/${profile.slug}`,
-    eyebrow: profile.eyebrow,
-    title: profile.title,
-    description: profile.headline,
-  })),
   {
     to: "/portfolio",
     eyebrow: "Developer",
     title: "Portfolio",
     description: "Backend development with Go and Python: skills, services and projects",
   },
+  ...profiles.map((profile) => ({
+    to: `/${profile.slug}`,
+    eyebrow: profile.eyebrow,
+    title: profile.title,
+    description: profile.headline,
+  })),
 ];

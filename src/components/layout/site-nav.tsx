@@ -3,19 +3,10 @@ import { Link } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/providers/theme-context";
+import { navLinks } from "@/data/profiles";
 
-const leftLinks = [
-  { label: "Trading", to: "/trading" },
-  { label: "Barber", to: "/barber" },
-  { label: "Nutrition", to: "/nutrition" },
-];
-
-const rightLinks = [
-  { label: "Music", to: "/music" },
-  { label: "Portfolio", to: "/portfolio" },
-];
-
-const CONTACT_SECTION_ID = "getintouch";
+const leftLinks = navLinks.slice(0, 3);
+const rightLinks = navLinks.slice(3);
 
 const linkClass =
   "font-dev text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-none focus-visible:text-foreground";
@@ -51,19 +42,6 @@ export const SiteNav = () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
-
-  const scrollToContact = () => {
-    const element = document.getElementById(CONTACT_SECTION_ID);
-
-    if (element) {
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const top = element.getBoundingClientRect().top + window.scrollY - 80;
-
-      window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? "auto" : "smooth" });
-    }
-
-    setIsOpen(false);
-  };
 
   const logo = (
     <Link
@@ -103,9 +81,6 @@ export const SiteNav = () => {
                 {link.label}
               </Link>
             ))}
-            <button type="button" onClick={scrollToContact} className={linkClass}>
-              Contact
-            </button>
             <button
               type="button"
               onClick={toggleTheme}
@@ -159,16 +134,6 @@ export const SiteNav = () => {
                 <span className="ml-auto font-display text-sm text-muted-foreground/40">0{index + 1}</span>
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="group flex items-center gap-4 py-4 text-left"
-            >
-              <span className="font-display text-2xl font-medium text-foreground transition-transform duration-300 group-hover:translate-x-1 sm:text-3xl">
-                Contact
-              </span>
-              <span className="ml-auto font-display text-sm text-muted-foreground/40">06</span>
-            </button>
           </nav>
 
           <div className="flex items-center justify-between border-t border-border/20 pt-4">
