@@ -78,5 +78,6 @@ export const skillsData: Record<string, Skill[]> = {
     { name: "VSCodium", icon: "VSCodium", color: "#2F80ED", level: "Mid level" },
     { name: "JetBrains", icon: "JetBrains", color: "#FE2857", level: "Mid level" },
     { name: "Visual Studio", icon: "VisualStudio", color: "#865FC5", level: "Mid level" },
+    { name: "Antigravity", icon: "Antigravity", color: "#3186FF", level: "Mid level" },
   ],
 };
